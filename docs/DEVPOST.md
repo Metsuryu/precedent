@@ -113,8 +113,8 @@ into "who to ask now", filtered by the viewer's permissions.
    Confluence on the same site if prompted (Confluence is optional but enables the macro).
 2. In Jira, open **Apps → Decision log**. On a fresh install the log is empty: click
    **Load sample decisions** (fictional "Lumen Freight" data).
-3. Create a Jira issue such as *"Add Redis cache for shipment search"*. Open it: the
-   **Precedent** panel flags a possible contradiction with the "no new datastores"
+3. Create a Jira issue such as *"Add Redis cache for shipment search"*. Open it (if the panel isn't shown, click the issue's
+   apps button and pick **Precedent**): the **Precedent** panel flags a possible contradiction with the "no new datastores"
    decision.
 4. Open Rovo chat → agent **Precedent** → ask "Does <ISSUE-KEY> contradict any decision?"
    or "Who should I ask about DEC-1?".
@@ -125,7 +125,7 @@ into "who to ask now", filtered by the viewer's permissions.
 
 Notes: Teamwork Graph is in Preview; on a brand-new site with little activity the
 "who to ask" line falls back to the decision's recorded owner. No data leaves Atlassian.
-<VERIFY steps 2–4 on a fresh-site production install before submitting.>
+Verified 2026-12-01 on a fresh-site production install (2.3.0): steps 1–4 pass.
 
 ## How it meets the technical requirements
 Built on Forge (new for Codegeist 2026), integrating Jira, Confluence, Rovo and Teamwork
