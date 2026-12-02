@@ -13,8 +13,11 @@ Narration pace ≈ 140 words/min. Word counts per scene are budgets.
 ## Pre-flight checklist (do once, right before recording)
 - [ ] Decision log shows DEC-1…DEC-10 (Jira → Apps → Decision log).
 - [ ] MOBL-58 panel shows **Possible contradiction: DEC-1** (refresh once to warm the cache).
+  If the panel isn't visible in the issue view, open it from the issue's **Apps** button (seen on the fresh-site test, 2026-12-01).
 - [ ] MOBL-63 panel shows "No related decisions".
 - [ ] Rovo chat has the **Precedent** agent; a test prompt answers within ~10 s.
+  If the in-Jira Rovo side panel stays blank, record scene 4 from https://home.atlassian.com → Agents → Precedent
+  (worked on the fresh site 2026-12-01), pasting the issue key (MOBL-58) into the prompt.
 - [ ] Confluence page with the DEC-1 Decision record macro is editable by the signed-in human.
 - [ ] Rovo Studio shows Precedent's tools (MCP / connected app) for scene 5.
 - [ ] Delete any earlier "Decision context (Precedent)" comments on MOBL-58 so the scene-4 comment is the only one.
@@ -99,3 +102,7 @@ Atlassian. Stop re-arguing settled decisions. Precedent: decision memory for Jir
 4. Production includes post-decision-context: resolved 2026-11-27 (prod 2.3.0, eligible for
    Runs on Atlassian). Note: prod has no installs yet; one-atlas-uyme runs the development
    install, so record there or on a fresh site installed via the install link.
+   Update 2026-12-01: judge path verified on fresh site precedent-judge-test-mc7 (prod 2.3.0,
+   Jira only): Decision log + Load sample decisions, issue panel (via Apps button) and Rovo agent
+   (via home.atlassian.com Agents) all PASS. Sample ids there are MD-n, not DEC-n, so record on
+   one-atlas-uyme to match this script's DEC-1…DEC-10.
