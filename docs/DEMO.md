@@ -88,6 +88,9 @@ Atlassian. Stop re-arguing settled decisions. Precedent: decision memory for Jir
 - TTS: generate per-scene audio files so timing can be adjusted per scene; trim silence.
 - Record each scene separately; cut on clicks. Total VO ≈ 395 words ≈ 2:50.
 - Captions: burn in or upload SRT (same text as VO) — helps judges watching muted.
+  Generated: `node scripts/make-captions.mjs` → docs/video/captions.srt (timed to scene windows) and
+  docs/video/vo/scene-N.txt (per-scene TTS input). Re-run after any VO edit. Current VO = 316 words ≈ 2:15 at 140 wpm,
+  so there is slack inside the 2:58 windows; retime the SRT to the final cut if scenes shift.
 - Seed text is fictional ("Lumen Freight"); no real customer data on screen.
 - Keep the URL bar visible in scene 3 once (shows it's a real Atlassian site).
 

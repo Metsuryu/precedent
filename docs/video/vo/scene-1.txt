@@ -1,0 +1,1 @@
+Every team re-argues decisions it already made. The answer is buried in a Confluence page from August, and nobody finds it until the work is half done. Precedent remembers what your team decided, and warns you right where the work happens.

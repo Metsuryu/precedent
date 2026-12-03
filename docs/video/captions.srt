@@ -1,0 +1,167 @@
+1
+00:00:00,300 --> 00:00:03,238
+Every team re-argues decisions it already made.
+
+2
+00:00:03,288 --> 00:00:07,506
+The answer is buried in a Confluence page from August,
+
+3
+00:00:07,556 --> 00:00:11,774
+and nobody finds it until the work is half done.
+
+4
+00:00:11,824 --> 00:00:14,335
+Precedent remembers what your team decided,
+
+5
+00:00:14,385 --> 00:00:17,750
+and warns you right where the work happens.
+
+6
+00:00:18,300 --> 00:00:22,115
+Decisions are captured where teams already write:
+
+7
+00:00:22,165 --> 00:00:25,427
+a Decision record macro in Confluence.
+
+8
+00:00:25,477 --> 00:00:31,500
+Title, decision, rationale, owner, tags, and the things it rules out.
+
+9
+00:00:31,550 --> 00:00:34,260
+When the page is saved,
+
+10
+00:00:34,310 --> 00:00:39,781
+a Forge trigger syncs it into the app's own storage.
+
+11
+00:00:39,831 --> 00:00:44,750
+Everything runs on Atlassian, with no external AI service.
+
+12
+00:00:45,300 --> 00:00:50,975
+Here's a new ticket: add a Redis cache for search.
+
+13
+00:00:51,025 --> 00:00:56,127
+The Precedent panel flags a possible contradiction with DEC-1,
+
+14
+00:00:56,177 --> 00:01:00,707
+decided by the Platform team on August twelfth,
+
+15
+00:01:00,757 --> 00:01:07,004
+and shows exactly why it matched and where it was decided.
+
+16
+00:01:07,054 --> 00:01:09,866
+Matching is deterministic: keywords, tags,
+
+17
+00:01:09,916 --> 00:01:14,446
+components and the decision's own 'rules out' phrases,
+
+18
+00:01:14,496 --> 00:01:20,170
+so results are explainable and precomputed when the issue changes.
+
+19
+00:01:20,220 --> 00:01:24,750
+And on an unrelated ticket, Precedent stays quiet.
+
+20
+00:01:25,300 --> 00:01:29,038
+The same memory powers a Rovo agent.
+
+21
+00:01:29,088 --> 00:01:32,284
+Ask whether this issue contradicts anything,
+
+22
+00:01:32,334 --> 00:01:34,990
+and it cites the decision,
+
+23
+00:01:35,040 --> 00:01:37,695
+who made it and when.
+
+24
+00:01:37,745 --> 00:01:40,401
+Ask who to talk to,
+
+25
+00:01:40,451 --> 00:01:43,647
+and it reads the Teamwork Graph:
+
+26
+00:01:43,697 --> 00:01:47,435
+the page owners, contributors and their teams.
+
+27
+00:01:47,485 --> 00:01:53,928
+With one confirmation, it posts that context as a comment on the
+
+28
+00:01:53,978 --> 00:01:56,634
+issue for the whole team.
+
+29
+00:01:56,684 --> 00:01:59,880
+When the team settles something new,
+
+30
+00:01:59,930 --> 00:02:04,750
+the agent records it, or supersedes the old decision.
+
+31
+00:02:05,300 --> 00:02:11,927
+Admins get a searchable decision log, with record and supersede built in.
+
+32
+00:02:11,977 --> 00:02:15,823
+And Precedent isn't locked inside one agent:
+
+33
+00:02:15,873 --> 00:02:22,500
+its seven actions ship as a reusable Rovo skill and as tools
+
+34
+00:02:22,550 --> 00:02:25,282
+on a Forge MCP server,
+
+35
+00:02:25,332 --> 00:02:28,065
+so any Rovo Studio agent,
+
+36
+00:02:28,115 --> 00:02:30,847
+or an approved MCP client,
+
+37
+00:02:30,897 --> 00:02:34,742
+can check work against your team's decisions.
+
+38
+00:02:34,792 --> 00:02:39,750
+The procedure is published as an open agent skill.
+
+39
+00:02:40,300 --> 00:02:47,859
+Precedent is a single Forge app on Jira and Confluence,
+
+40
+00:02:47,909 --> 00:02:50,902
+running entirely on Atlassian.
+
+41
+00:02:50,952 --> 00:02:53,946
+Stop re-arguing settled decisions.
+
+42
+00:02:53,996 --> 00:02:57,750
+Precedent: decision memory for Jira.

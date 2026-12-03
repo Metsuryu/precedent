@@ -1,0 +1,1 @@
+Admins get a searchable decision log, with record and supersede built in. And Precedent isn't locked inside one agent: its seven actions ship as a reusable Rovo skill and as tools on a Forge MCP server, so any Rovo Studio agent, or an approved MCP client, can check work against your team's decisions. The procedure is published as an open agent skill.

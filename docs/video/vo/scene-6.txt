@@ -1,0 +1,1 @@
+Precedent is a single Forge app on Jira and Confluence, running entirely on Atlassian. Stop re-arguing settled decisions. Precedent: decision memory for Jira.

@@ -1,0 +1,1 @@
+Decisions are captured where teams already write: a Decision record macro in Confluence. Title, decision, rationale, owner, tags, and the things it rules out. When the page is saved, a Forge trigger syncs it into the app's own storage. Everything runs on Atlassian, with no external AI service.
