@@ -11,15 +11,15 @@ close notifications, Jira dark/light consistent across shots.
 Narration pace ≈ 140 words/min. Word counts per scene are budgets.
 
 ## Pre-flight checklist (do once, right before recording)
-- [ ] Decision log shows DEC-1…DEC-10 (Jira → Apps → Decision log).
+- [ ] Decision log shows DEC-1…DEC-7 only (DEC-6 superseded by DEC-7). Smoke-test DEC-8…10 deleted 2026-12-04 via `scripts/dev.sh delete`.
 - [ ] MOBL-58 panel shows **Possible contradiction: DEC-1** (refresh once to warm the cache).
   If the panel isn't visible in the issue view, open it from the issue's **Apps** button (seen on the fresh-site test, 2026-12-01).
 - [ ] MOBL-63 panel shows "No related decisions".
-- [ ] Rovo chat has the **Precedent** agent; a test prompt answers within ~10 s.
-  If the in-Jira Rovo side panel stays blank, record scene 4 from https://home.atlassian.com → Agents → Precedent
-  (worked on the fresh site 2026-12-01), pasting the issue key (MOBL-58) into the prompt.
+- [ ] Rovo chat has the **Precedent** agent; answers take 40–60 s (cut in the edit).
+  Record scene 4 in the in-Jira Rovo panel on MOBL-58 ("Ask Rovo" button, right side; blank for 8–15 s, then pick agent Precedent).
+  Do NOT use home.atlassian.com Agents on one-atlas-uyme: it points at another org (MOBL-58 → 404). (home.atlassian.com Agents did work on the fresh judge site 2026-12-01.)
 - [ ] Confluence page with the DEC-1 Decision record macro is editable by the signed-in human.
-- [ ] Rovo Studio shows Precedent's tools (MCP / connected app) for scene 5.
+- [ ] Precedent agent profile shows Tools (7) + Skills: precedent: Decision Check for scene 5.
 - [ ] Delete any earlier "Decision context (Precedent)" comments on MOBL-58 so the scene-4 comment is the only one.
 - [ ] Delete any smoke-test decisions created during browser checks (or re-seed) so ids match this script.
 
@@ -69,13 +69,12 @@ something new, the agent records it, or supersedes the old decision."
 
 ### 5. Decision log + reuse everywhere (MCP, skill) — 2:05–2:40 (~75 words)
 **Shot:** Jira → Apps → **Decision log**: counts, search "datastore", status filter
-Superseded → DEC-8 "Superseded by DEC-9" (dev-site ids; verify on the day); click **Record decision** to show the modal.
-Then Rovo Studio showing Precedent's tools available to other agents (MCP server
-`precedent-mcp`) and the GitHub file `skills/decision-check/SKILL.md`.
+Superseded → DEC-6 "Superseded by DEC-7"; click **Record decision** to show the modal.
+Then the Precedent agent profile in Rovo: **Tools** (7) and **Skills: precedent: Decision Check** and the GitHub file `skills/decision-check/SKILL.md`.
 **VO:** "Admins get a searchable decision log, with record and supersede built in. And
-Precedent isn't locked inside one agent: its seven actions ship as a reusable Rovo skill and
-as tools on a Forge MCP server, so any Rovo Studio agent, or an approved MCP client, can
-check work against your team's decisions. The procedure is published as an open agent skill."
+Precedent isn't locked inside one agent: its seven actions are agent tools, packaged as a
+reusable Rovo skill and exposed by a Forge MCP server, so other agents, or an approved MCP
+client, can check work against your team's decisions. The procedure is also published as an open agent skill."
 
 ### 6. Architecture + close — 2:40–2:58 (~40 words)
 **Shot:** one static slide: Confluence macro + triggers → Forge Custom Entity Store →
@@ -101,7 +100,7 @@ Atlassian. Stop re-arguing settled decisions. Precedent: decision memory for Jir
    page (Claim path, 2026-11-05) so TWG returns real people; otherwise trim the TWG line in scene 4.
 2. Human-editable Confluence page for scene 2: resolved 2026-11-05 via the Claim path
    (human-authored child page). Verify in the browser on the recording day.
-3. Rovo Studio MCP listing (shows as connected app, not "Precedent decisions") — confirm
+3. Resolved 2026-12-04: agent profile shows 'Tools' (7) + 'Skills: precedent: Decision Check'; no MCP wording on screen — VO scene 5 rephrased. Was:
    what judges will see and phrase scene 5 accordingly.
 4. Production includes post-decision-context: resolved 2026-11-27 (prod 2.3.0, eligible for
    Runs on Atlassian). Note: prod has no installs yet; one-atlas-uyme runs the development
@@ -109,4 +108,4 @@ Atlassian. Stop re-arguing settled decisions. Precedent: decision memory for Jir
    Update 2026-12-01: judge path verified on fresh site precedent-judge-test-mc7 (prod 2.3.0,
    Jira only): Decision log + Load sample decisions, issue panel (via Apps button) and Rovo agent
    (via home.atlassian.com Agents) all PASS. Sample ids there are MD-n, not DEC-n, so record on
-   one-atlas-uyme to match this script's DEC-1…DEC-10.
+   one-atlas-uyme to match this script's DEC-1…DEC-7.

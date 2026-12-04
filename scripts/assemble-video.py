@@ -10,8 +10,10 @@ Inputs : docs/video/vo/scene-N.wav (scripts/render-vo.sh), docs/video/slides/*.p
          docs/video/clips/scene-N.mp4 for screen scenes 2-5 (scripts/record-screen.sh, see docs/video/SHOTLIST.md)
 Outputs: docs/video/out/precedent-demo-draft.mp4 (draft) or precedent-demo.mp4 (all real clips),
          docs/video/out/captions.srt (retimed to the real VO), docs/video/out/timeline.json
-Scene length = max(VO + 0.4 s lead + 0.6 s tail, clip length). A shorter clip holds its last frame; a clip over
-its cap (CAP below) is an error. Whole video must stay under 178 s. Captions are burned in (use --no-burn for
+Scene length = max(VO + 0.4 s lead + 0.6 s tail, clip length). A shorter clip holds its last frame. A clip over its
+cap is fitted automatically (fit_clip): 1) static stretches >= FREEZE_MIN s (freezedetect; e.g. Rovo thinking, slow
+agent clicks) are cut down to KEEP_STILL s each; 2) if still too long, it is sped up uniformly (max MAX_SPEED x);
+3) if still too long, the end is trimmed (warning). Whole video must stay under 178 s. Captions are burned in (use --no-burn for
 a clean video; upload out/captions.srt as soft captions instead). Audio is loudness-normalised to -16 LUFS.
 """
 import argparse, json, os, subprocess, sys, shutil
@@ -23,13 +25,14 @@ OUT = os.path.join(V, "out")
 W, H, FPS = 1920, 1080, 30
 LEAD, TAIL, LIMIT = 0.4, 0.6, 178.0
 BG = "#0B1F3A"
+FREEZE_MIN, KEEP_STILL, MAX_SPEED = 1.5, 1.0, 4.0
 # kind: slide scenes list (file, seconds or None = rest of scene); screen scenes use clips/scene-N.mp4
 SCENES = {
     1: dict(kind="slides", slides=[("scene1-title.png", 3.2), ("scene1-thread.png", None)]),
-    2: dict(kind="screen", cap=28, title="Capture in Confluence", shot="Confluence page 'Platform ADRs' - Decision record macro (DEC-1)"),
+    2: dict(kind="screen", cap=28, title="Capture in Confluence", shot="Confluence 'Engineering decision log (Precedent demo)' - Decision record macro (DEC-1)"),
     3: dict(kind="screen", cap=36, title="The warning on the Jira issue", shot="Jira MOBL-58 - Precedent panel: Possible contradiction DEC-1; MOBL-63 quiet"),
     4: dict(kind="screen", cap=50, title="Ask Rovo", shot="Rovo agent Precedent: contradiction, who to ask, post comment, record decision"),
-    5: dict(kind="screen", cap=32, title="Decision log + reuse (MCP, skill)", shot="Jira Decision log, Rovo Studio tools, skills/decision-check/SKILL.md"),
+    5: dict(kind="screen", cap=32, title="Decision log + reuse (tools, skill)", shot="Jira Decision log, Precedent agent Tools + Skill, skills/decision-check/SKILL.md"),
     6: dict(kind="slides", slides=[("scene6-architecture.png", None), ("scene6-end.png", 3.8)]),
 }
 
@@ -54,8 +57,39 @@ def placeholder(n, info, vo_len, path):
     d.text((120, 520), "See docs/video/SHOTLIST.md", font=f(34), fill="#A9B8CF")
     im.save(path)
 
-def seg_cmd(inputs_v, vo, total, out, caps=None):
-    pass
+def freezes(path):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-vf", "freezedetect=n=0.003:d=%s" % FREEZE_MIN, "-map", "0:v", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    out, start = [], None
+    for line in r.stderr.splitlines():
+        if "freeze_start:" in line: start = float(line.split("freeze_start:")[1].split()[0])
+        elif "freeze_end:" in line and start is not None:
+            out.append((start, float(line.split("freeze_end:")[1].split()[0]))); start = None
+    if start is not None: out.append((start, dur(path)))
+    return out
+
+def fit_clip(n, clip, cap, tmp):
+    """Return (path, note): the clip itself if within cap, else a fitted copy."""
+    cl = dur(clip)
+    if cl <= cap + 0.05: return clip, ""
+    keep, t = [], 0.0
+    for a, b in freezes(clip):
+        cut_from = a + KEEP_STILL
+        if b - cut_from > 0.2:
+            keep.append((t, cut_from)); t = b
+    keep.append((t, cl))
+    kept = sum(b - a for a, b in keep)
+    speed = min(MAX_SPEED, max(1.0, kept / cap))
+    final = kept / speed
+    note = "scene %d clip %.1fs -> cut stills to %.1fs" % (n, cl, kept)
+    if speed > 1.0: note += ", sped up %.2fx -> %.1fs" % (speed, final)
+    if final > cap + 0.05: note += ", WARNING end trimmed to %ds" % cap
+    sel = "+".join("between(t,%.3f,%.3f)" % ab for ab in keep)
+    out = os.path.join(tmp, "fit-%d.mp4" % n)
+    sh(["ffmpeg", "-hide_banner", "-y", "-i", clip, "-an", "-vf",
+        "select='%s',setpts=N/FRAME_RATE/TB,setpts=PTS/%.4f,fps=%d" % (sel, speed, FPS),
+        "-t", "%.3f" % cap, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out])
+    return out, note
 
 def main():
     ap = argparse.ArgumentParser()
@@ -86,8 +120,9 @@ def main():
                 total = need
                 parts.append(("img", ph, total))
             else:
+                clip, note = fit_clip(n, clip, sc["cap"], tmp)
+                if note: print(note)
                 cl = dur(clip)
-                if cl > sc["cap"] + 0.05: sys.exit("scene %d clip is %.1fs, cap is %ds - re-record or trim" % (n, cl, sc["cap"]))
                 total = max(need, cl)
                 parts.append(("clip", clip, total))
         # inputs + filtergraph

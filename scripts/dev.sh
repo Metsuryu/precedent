@@ -5,7 +5,7 @@
 #   scripts/dev.sh search "text" | sync PAGEID | list | page-info [PAGEID] | make-editable [PAGEID]
 #   scripts/dev.sh record "Title" "Decision text" [issueKey]
 #   scripts/dev.sh supersede DEC-n "Title" "Decision text" [issueKey]
-#   scripts/dev.sh get DEC-n
+#   scripts/dev.sh get DEC-n | delete DEC-n (jira-sourced only)
 set -euo pipefail
 . /home/box/.secrets/precedent-dev.env
 op=${1:-status}
@@ -16,7 +16,7 @@ case $op in
   search) qs+="&q=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "${2:-}")";;
   sync|page-info|make-editable) [ -n "${2:-}" ] && qs+="&page=$2";;
   seed) [ -n "${2:-}" ] && qs+="&project=$2";;
-  get) qs+="&id=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "${2:-}")";;
+  get|delete) qs+="&id=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "${2:-}")";;
   record)
     body=$(python3 -c 'import json,sys; p={"title":sys.argv[1],"decision":sys.argv[2]};
 i=sys.argv[3] if len(sys.argv)>3 and sys.argv[3] else "";
@@ -30,7 +30,7 @@ p.update({"issueKey":i} if i else {}); print(json.dumps(p))' "${2:-}" "${3:-}" "
 esac
 sep='?'; [[ $PRECEDENT_WT_URL == *\?* ]] && sep='&'
 method=GET
-case $op in seed|make-editable|record|supersede) method=POST;; esac
+case $op in delete|seed|make-editable|record|supersede) method=POST;; esac
 if [ -n "$body" ]; then
   curl -sS -X "$method" -H 'Content-Type: application/json' -d "$body" "$PRECEDENT_WT_URL$sep$qs"
 else

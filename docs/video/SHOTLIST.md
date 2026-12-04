@@ -11,38 +11,38 @@ bot account (mariocannistra-work-2b2q31@mail.grokbot.com). **Never show secrets,
 | 2 Capture in Confluence | 18.4 s | 19.5 s | 28 s | `docs/video/clips/scene-2.mp4` |
 | 3 Warning on the Jira issue | 26.5 s | 27.5 s | 36 s | `docs/video/clips/scene-3.mp4` |
 | 4 Ask Rovo | 23.3 s | 24.5 s | 50 s | `docs/video/clips/scene-4.mp4` |
-| 5 Decision log + reuse | 21.0 s | 22 s | 32 s | `docs/video/clips/scene-5.mp4` |
+| 5 Decision log + reuse | 22.2 s | 23 s | 32 s | `docs/video/clips/scene-5.mp4` |
 
 The VO starts 0.4 s into each scene, so begin each clip on the already-loaded page. A clip shorter than the VO holds its
-last frame; a clip longer than its max is rejected by the assembler. Total video must stay < 2:58 (draft with placeholders = ~1:58).
-Scene 4 gets the largest max because Rovo answers take ~10 s each: record real waits, or cut to the answer once it appears.
+last frame. A clip longer than its max is fitted automatically: still stretches ≥1.5 s (Rovo thinking, slow clicks) are cut to 1 s, then it is sped up (≤4x), then the end is trimmed (warned). So record at natural agent speed; just pause ~2 s on each result so it survives the cut. Total video must stay < 2:58 (draft with placeholders = 1:59).
+Scene 4 gets the largest max because Rovo answers take 40–60 s each; the waits are cut automatically (a blank/static panel = freeze).
 If the VO text or voice changes, re-run `scripts/render-vo.sh` and re-read the lengths above (`ffprobe` the wavs).
 
 ## Recording mechanics
 ```
-export DISPLAY=:1                      # the display the browser actually runs on (VNC display; check with `xdpyinfo`)
+# display auto-detected = the box Chrome's X display (currently :2, 1920x1200; computer-use screenshots are the same frame at 1280x800)
 scripts/record-screen.sh start docs/video/clips/scene-3.mp4
 #   ... browser steps ...
 scripts/record-screen.sh stop          # prints the saved duration; check it is within min..max above
 ```
-- Display is 1920x1200; the assembler letterboxes to 1920x1080 (dark side bars). For a tighter result make the browser window
-  1920x1080 at top-left and record `RECORD_SIZE=1920x1080 scripts/record-screen.sh start ...`.
+- Records 1920x1160 (taskbar cropped); the assembler letterboxes to 1920x1080 (thin side bars). Chrome maximized, zoom 100% is fine (≈125% looks better if the layout allows).
 - Browser zoom 110–125 %, bookmarks bar hidden, notifications closed, same Jira theme for all shots. Keep the URL bar visible.
 - Move the mouse deliberately; pause ~1 s on each result before the next click. No typing speed tricks needed: paste prompts instantly.
 - Verify each clip: `ffprobe -show_entries format=duration clip.mp4` and grab a mid frame (not black).
 - Then: `python3 scripts/assemble-video.py` (writes `docs/video/out/precedent-demo.mp4` when all four clips exist; else a draft).
 
 ## Pre-flight (once, before recording scene 2)
-1. Jira → Apps → Decision log (`https://one-atlas-uyme.atlassian.net/jira/apps`): shows DEC-1…DEC-10. If not, `scripts/dev.sh list`; delete smoke-test
-   decisions or re-seed (`scripts/dev.sh reset-decisions`, `seed`) so ids match this list. Expected: DEC-8 "Superseded by DEC-9".
-2. Open `https://one-atlas-uyme.atlassian.net/browse/MOBL-58` and refresh once (warms the cache). The Precedent panel must show **Possible contradiction: DEC-1**.
+1. Jira → Apps → Decision log (`https://one-atlas-uyme.atlassian.net/jira/apps`): shows DEC-1…DEC-7 only, DEC-6 "Superseded by DEC-7" (cleaned 2026-12-04). If extra
+   decisions appear (e.g. from scene 4 retakes), remove them with `scripts/dev.sh delete DEC-n` (Jira/Rovo-sourced only), check with `scripts/dev.sh status`.
+2. Open `https://one-atlas-uyme.atlassian.net/browse/MOBL-58` and refresh once (warms the cache). The Precedent panel must show **May contradict 1 past decision**, DEC-1 possible contradiction, DEC-3 and DEC-7 related.
+   The panel also shows a **"Demo: claim the decision page"** banner with a **Claim demo page** button: do not click it; scroll past it / keep it out of focus.
    If the panel is not visible, open it from the issue's **Apps** button (seen on the fresh-site test, 2026-12-01).
 3. **Delete any earlier "Decision context (Precedent)" comments on MOBL-58**, so the scene-4 comment is the only one.
 4. `https://one-atlas-uyme.atlassian.net/browse/MOBL-63` must show "No related decisions".
-5. Rovo: confirm agent **Precedent** answers a test prompt within ~10 s. If the Rovo side panel inside Jira is blank, use
-   `https://home.atlassian.com` → **Agents** → **Precedent** for scene 4 (worked on the fresh site 2026-12-01) and paste the issue key MOBL-58 into prompts.
+5. Rovo: use the in-Jira panel on MOBL-58 (**Ask Rovo** button, right side; blank for 8–15 s, then renders) and pick agent **Precedent**.
+   Do NOT use home.atlassian.com Agents: on this account it points at a different org/site and answers "404 couldn't find MOBL-58".
 6. The Confluence page must be editable by the signed-in user (human-authored claim page, 2026-11-05 path).
-7. Rovo Studio lists Precedent's tools (MCP connected app) for scene 5.
+7. Precedent agent profile shows **Tools** (7) and **Skills: precedent: Decision Check** for scene 5.
 8. Note: DEMO.md calls the page "Platform ADRs"; the real seeded page is **"Engineering decision log (Precedent demo)"** (space EO, page 3178497).
    Showing that title on screen is fine; VO doesn't name the page.
 
@@ -63,20 +63,21 @@ URL: `https://one-atlas-uyme.atlassian.net/browse/MOBL-58` ("Add Redis cache for
 4. Navigate to `https://one-atlas-uyme.atlassian.net/browse/MOBL-63` ("footer year"): panel → **No related decisions** — hold ~5 s.
 5. Stop.
 
-## Scene 4 — Ask Rovo (VO 23.3 s; clip 24.5–50 s) → `clips/scene-4.mp4`
-Primary: `https://home.atlassian.com` → **Agents** → **Precedent** (or Jira top bar Rovo chat → Agents → Precedent, if the panel renders).
+## Scene 4 — Ask Rovo (VO 23.3 s; clip 24.5–50 s after auto-fit) → `clips/scene-4.mp4`
+On `https://one-atlas-uyme.atlassian.net/browse/MOBL-58` → **Ask Rovo** (right panel) → agent **Precedent**. Start recording once the panel has rendered.
 Prompts (paste each; wait for the answer; ~1.5 s pause on each answer):
 1. `Does MOBL-58 contradict any past decisions?` → answer cites DEC-1 with owner, date, link.
 2. `Who should I ask about DEC-1?` → who-to-ask (page owner/contributors/teams via Teamwork Graph; if TWG is unavailable the answer falls back to the recorded owner — acceptable, VO says "reads the Teamwork Graph"; if the answer says unavailable, still keep, or retake).
 3. `Post a decision context comment on MOBL-58` → agent asks to confirm → reply `Yes, post it`. Then cut to `https://one-atlas-uyme.atlassian.net/browse/MOBL-58` → comment **"Decision context (Precedent)"** with yellow warning panel citing DEC-1 — hold ~3 s.
-4. Optional if over the max: `Record a decision: Search uses the existing Postgres full-text index` → confirm → "Recorded decision". (Cut first if long. If recorded, delete/supersede afterwards so scene 5 ids still match.)
-If the total of real waits exceeds 50 s, stop recording while Rovo thinks and start a new take right at the answer, then join with `ffmpeg -f concat` into `scene-4.mp4`.
+4. Skip `Record a decision` (it would add DEC-8 and the VO only mentions it). If you do record it, `scripts/dev.sh delete DEC-8` afterwards.
+One continuous take is fine: static Rovo waits are cut automatically. Several takes can be joined with `ffmpeg -f concat` into `scene-4.mp4`.
+After scene 4, delete the new "Decision context (Precedent)" comment only if a retake is needed.
 
-## Scene 5 — Decision log + reuse (VO 21.0 s; clip 22–32 s) → `clips/scene-5.mp4`
+## Scene 5 — Decision log + reuse (VO 22.2 s; clip 23–32 s) → `clips/scene-5.mp4`
 1. Jira → top nav **Apps** → **Decision log** (`https://one-atlas-uyme.atlassian.net/jira/apps` → Decision log). Hold on counts + table ~3 s.
-2. Search box: type `datastore` → **Search** (~2 s). **Clear**. Status select → **Superseded** → DEC-8 "Superseded by DEC-9" (verify on the day) ~3 s. **Clear**.
+2. Search box: type `datastore` → **Search** (~2 s). **Clear**. Status select → **Superseded** → DEC-6 "Superseded by DEC-7" ~3 s. **Clear**.
 3. Click **Record decision** → modal shows (~2 s) → **Cancel** (do not save).
-4. Rovo Studio (Atlassian admin/Home → Rovo Studio → Agents/Skills or the Precedent agent's tools): show Precedent's tools (MCP `precedent-mcp` connected app) ~4 s.
+4. Precedent agent profile (Rovo panel → agent name → View agent/profile): show the **Tools** list (7 tools) and **Skills: precedent: Decision Check** ~4 s. (No MCP wording appears on screen; the VO mentions the MCP server only as packaging.)
 5. New tab `https://github.com/Metsuryu/precedent/blob/main/skills/decision-check/SKILL.md` — hold ~3 s (open skill; public repo).
 6. Stop.
 

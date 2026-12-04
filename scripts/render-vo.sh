@@ -4,7 +4,7 @@
 # Fallback: ENGINE=piper (fully offline; en_US-ljspeech-high, public domain).
 # Setup once: python3 -m venv /workspace/tts/venv && /workspace/tts/venv/bin/pip install edge-tts piper-tts
 #   piper model: https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ljspeech/high/en_US-ljspeech-high.onnx{,.json} -> /workspace/tts/voices (public-domain voice; ryan is CC BY-NC-SA, avoid)
-# Env: ENGINE=edge|piper  VOICE=en-US-AndrewNeural  RATE=+0%   (edge-tts retries 3x, falls back to piper if the service is down)
+# SCENES="docs/video/vo/scene-5.txt" renders only those. Env: ENGINE=edge|piper  VOICE=en-US-AndrewNeural  RATE=+0%   (edge-tts retries 3x, falls back to piper if the service is down)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 TTS=${TTS_DIR:-/workspace/tts}
@@ -14,7 +14,7 @@ RATE=${RATE:-+0%}
 MODEL=${PIPER_MODEL:-$TTS/voices/en_US-ljspeech-high.onnx}
 trim='silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse'
 total=0
-for f in docs/video/vo/scene-*.txt; do
+for f in ${SCENES:-docs/video/vo/scene-*.txt}; do
   n=$(basename "$f" .txt); out=docs/video/vo/$n.wav; eng=$ENGINE; ok=0
   if [ "$eng" = edge ]; then
     for try in 1 2 3; do

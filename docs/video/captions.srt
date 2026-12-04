@@ -119,49 +119,45 @@ When the team settles something new,
 the agent records it, or supersedes the old decision.
 
 31
-00:02:05,300 --> 00:02:11,927
+00:02:05,300 --> 00:02:11,821
 Admins get a searchable decision log, with record and supersede built in.
 
 32
-00:02:11,977 --> 00:02:15,823
+00:02:11,871 --> 00:02:15,655
 And Precedent isn't locked inside one agent:
 
 33
-00:02:15,873 --> 00:02:22,500
-its seven actions ship as a reusable Rovo skill and as tools
+00:02:15,705 --> 00:02:18,940
+its seven actions are agent tools,
 
 34
-00:02:22,550 --> 00:02:25,282
-on a Forge MCP server,
+00:02:18,990 --> 00:02:25,512
+packaged as a reusable Rovo skill and exposed by a Forge MCP
 
 35
-00:02:25,332 --> 00:02:28,065
-so any Rovo Studio agent,
+00:02:25,562 --> 00:02:30,440
+server, so other agents, or an approved MCP client,
 
 36
-00:02:28,115 --> 00:02:30,847
-or an approved MCP client,
-
-37
-00:02:30,897 --> 00:02:34,742
+00:02:30,490 --> 00:02:34,274
 can check work against your team's decisions.
 
-38
-00:02:34,792 --> 00:02:39,750
-The procedure is published as an open agent skill.
+37
+00:02:34,324 --> 00:02:39,750
+The procedure is also published as an open agent skill.
 
-39
+38
 00:02:40,300 --> 00:02:47,859
 Precedent is a single Forge app on Jira and Confluence,
 
-40
+39
 00:02:47,909 --> 00:02:50,902
 running entirely on Atlassian.
 
-41
+40
 00:02:50,952 --> 00:02:53,946
 Stop re-arguing settled decisions.
 
-42
+41
 00:02:53,996 --> 00:02:57,750
 Precedent: decision memory for Jira.

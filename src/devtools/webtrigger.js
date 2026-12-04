@@ -207,6 +207,16 @@ export const devtools = async (req, context) => {
       await bumpVersion();
       return json(200, { deleted: ds.length });
     }
+    if (op === 'delete') {
+      // Dev only: delete one Jira/Rovo-sourced decision (smoke-test cleanup). Confluence-sourced ones are refused.
+      const id = q(req, 'id');
+      const d = await getDecision(id);
+      if (!d) return json(404, { error: `No decision found with id ${id}` });
+      if (d.sourceType === 'confluence') return json(400, { error: 'refusing to delete a Confluence-sourced decision' });
+      await kvs.entity('decision').delete(d.key);
+      await bumpVersion();
+      return json(200, { deleted: id });
+    }
     if (op === 'list') return json(200, (await listDecisions()).map(present));
     if (op === 'page-info' || op === 'make-editable') {
       const seed = await kvs.get('seed:page');

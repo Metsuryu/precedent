@@ -97,8 +97,9 @@ to keep the log current.
 The `rovo:mcp` module (`precedent-mcp`, "Precedent decisions") exposes the same tools to
 Rovo Studio agents and admin-approved MCP clients. The review procedure is published as an
 open Agent Skill (`skills/decision-check/SKILL.md`) that third-party agents can follow.
-<NOTE: confirm in Rovo Studio how the tools are listed (MCP server vs connected app) and
-adjust this wording before submitting.>
+In Rovo, the Precedent agent's profile lists the seven actions under **Tools** (Check issue against
+decisions, Get decision detail, Post decision context comment, Record a decision, Search decisions,
+Supersede a decision, Who to ask about a decision) and the **precedent: Decision Check** skill.
 
 ### Teamwork Graph
 Precedent reads Teamwork Graph with `requestTeamworkGraph` as the viewing user: Confluence

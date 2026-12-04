@@ -3,11 +3,19 @@
 #   scripts/record-screen.sh start docs/video/clips/scene-3.mp4   # returns immediately
 #   scripts/record-screen.sh stop                                  # finalises the MP4 (graceful, waits)
 #   scripts/record-screen.sh status
-# Env: DISPLAY (default :1, the VNC/browser display; set to whichever display the browser uses),
-#      RECORD_SIZE=WxH (default: whole display; e.g. 1920x1080 grabs the top-left 1920x1080),
+# Env: REC_DISPLAY (default: auto = Chrome's display, currently :2; fallback :1),
+#      RECORD_SIZE=WxH (default: display minus 40 px taskbar, i.e. 1920x1160; e.g. 1920x1080 grabs the top-left 1920x1080),
 #      RECORD_OFFSET=x,y (default 0,0), FPS (default 30), PIDFILE (default /tmp/record-screen.pid)
 set -euo pipefail
-export DISPLAY=${DISPLAY:-:1}
+# Default display = the one the box Chrome runs on (computer-use browser; it reports 1280x800 screenshots,
+# which are a 2/3 downscale of the real 1920x1200 X screen, same 16:10 frame). Override with REC_DISPLAY.
+if [ -z "${REC_DISPLAY:-}" ]; then
+  cp=$(pgrep -o -f '/opt/google/chrome/chrome' || true)
+  REC_DISPLAY=$( [ -n "$cp" ] && tr '\0' '\n' < /proc/$cp/environ 2>/dev/null | sed -n 's/^DISPLAY=//p' | head -1 )
+  [ -n "$REC_DISPLAY" ] || REC_DISPLAY=$(ls /tmp/chrome:*.log 2>/dev/null | sed -n 's#.*/chrome\(:[0-9]*\)\.log#\1#p' | head -1)
+  REC_DISPLAY=${REC_DISPLAY:-:1}
+fi
+export DISPLAY=$REC_DISPLAY
 PIDFILE=${PIDFILE:-/tmp/record-screen.pid}
 FPS=${FPS:-30}
 cmd=${1:-}
@@ -19,7 +27,8 @@ case "$cmd" in
     fi
     mkdir -p "$(dirname "$out")"
     full=$(xdpyinfo -display "$DISPLAY" | awk '/dimensions:/{print $2}')
-    size=${RECORD_SIZE:-$full}
+    # default: whole width, minus the 40 px desktop taskbar at the bottom
+    size=${RECORD_SIZE:-${full%x*}x$(( ${full#*x} - 40 ))}
     off=${RECORD_OFFSET:-0,0}
     log=${out%.mp4}.ffmpeg.log
     # yuv420p + faststart: plays everywhere. Even dimensions required by libx264.
