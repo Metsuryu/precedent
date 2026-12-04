@@ -85,6 +85,7 @@ read side; badge "Runs on Atlassian". End card: "Precedent — decision memory f
 Atlassian. Stop re-arguing settled decisions. Precedent: decision memory for Jira."
 
 ## Production notes
+- Slides: `python3 scripts/make-slides.py` renders docs/video/slides/ (1920x1080 PNG): scene1-title, scene1-thread, scene6-architecture, scene6-end. No third-party logos.
 - TTS: generate per-scene audio files so timing can be adjusted per scene; trim silence.
 - Record each scene separately; cut on clicks. Total VO ≈ 395 words ≈ 2:50.
 - Captions: burn in or upload SRT (same text as VO) — helps judges watching muted.
