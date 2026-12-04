@@ -70,9 +70,18 @@ export function buildSrt(scenes) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
   const scenes = parseScenes(readFileSync(join(root, 'docs/DEMO.md'), 'utf8'));
+  // Optional retime: --timeline FILE.json = [{n, start, end}] in seconds (written by assemble-video.py
+  // from the real VO durations); overrides the nominal DEMO.md windows. Also --out FILE for the SRT path.
+  const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
+  const tl = arg('--timeline');
+  if (tl) {
+    const t = JSON.parse(readFileSync(tl, 'utf8'));
+    for (const sc of scenes) { const w = t.find((x) => x.n === sc.n); if (w) { sc.start = w.start; sc.end = w.end; } }
+  }
+  const srtPath = arg('--out') || join(root, 'docs/video/captions.srt');
   mkdirSync(join(root, 'docs/video/vo'), { recursive: true });
   for (const sc of scenes) writeFileSync(join(root, 'docs/video/vo/scene-' + sc.n + '.txt'), sc.text + '\n');
-  writeFileSync(join(root, 'docs/video/captions.srt'), buildSrt(scenes));
+  writeFileSync(srtPath, buildSrt(scenes));
   const words = scenes.reduce((a, s) => a + s.text.split(' ').length, 0);
   console.log(scenes.length + ' scenes, ' + words + ' words, ~' + Math.round(words / 140 * 60) + ' s at 140 wpm');
 }

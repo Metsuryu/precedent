@@ -54,3 +54,9 @@ Thumbs.db
 .env
 *.secret
 .manifest.dev.bak
+
+# Demo video build output (kept out of git; rebuild with scripts/render-vo.sh + assemble-video.py)
+docs/video/out/
+docs/video/clips/
+docs/video/vo/*.wav
+*.ffmpeg.log
