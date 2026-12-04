@@ -73,11 +73,11 @@ def architecture():
     arrow(d, 1000, 485, 1105, 485)
     box(d, 600, 720, 400, 130, "Teamwork Graph", "read side (context)", fill=BG, outline=LINE)
     arrow(d, 800, 720, 800, 585)
-    d.rounded_rectangle((80, 930, 520, 1010), 40, fill="#00875A")
+    d.rounded_rectangle((80, 880, 520, 960), 40, fill="#00875A")
     bf = font(36, True); t = "Runs on Atlassian"
     tw = d.textbbox((0, 0), t, font=bf)[2]
-    d.text((80 + (440 - tw) // 2, 948), t, font=bf, fill=INK)
-    d.text((580, 950), "No external AI services. No data leaves Atlassian.", font=font(32), fill=MUTED)
+    d.text((80 + (440 - tw) // 2, 898), t, font=bf, fill=INK)
+    d.text((580, 900), "No external AI services. No data leaves Atlassian.", font=font(32), fill=MUTED)
     im.save(os.path.join(OUT, "scene6-architecture.png"))
 
 if __name__ == "__main__":

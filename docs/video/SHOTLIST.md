@@ -1,5 +1,6 @@
 # Precedent demo — screen shot list (scenes 2–5)
 
+Raw browser recordings are cut into clips by `python3 scripts/edit-clips.py` (segment table inside).
 Scenes 1 and 6 are slides (already rendered). Scenes 2–5 are screen recordings made on the box display
 with `scripts/record-screen.sh`; `scripts/assemble-video.py` puts them under the voice-over.
 Site: `https://one-atlas-uyme.atlassian.net` (development install, seeded "Lumen Freight" data). Use the signed-in

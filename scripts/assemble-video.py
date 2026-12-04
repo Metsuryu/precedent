@@ -155,7 +155,7 @@ def main():
     out = a.out or os.path.join(OUT, "precedent-demo.mp4" if all_real else "precedent-demo-draft.mp4")
     vf = "null"
     if not a.no_burn:
-        style = "FontName=DejaVu Sans,FontSize=15,PrimaryColour=&H00FFFFFF,OutlineColour=&H80000000,BackColour=&H80000000,BorderStyle=3,Outline=2,Shadow=0,MarginV=30,Alignment=2"
+        style = "FontName=DejaVu Sans,FontSize=13,PrimaryColour=&H00FFFFFF,OutlineColour=&H80000000,BackColour=&H80000000,BorderStyle=3,Outline=2,Shadow=0,MarginV=14,Alignment=2"
         vf = "subtitles=%s:force_style='%s'" % (srt, style)
     sh(["ffmpeg", "-hide_banner", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-vf", vf,
         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
